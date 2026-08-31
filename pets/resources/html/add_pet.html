@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/base.css' %}">
+<link rel="stylesheet" href="{% static 'css/add_pet.css' %}">
+
+<div class="add-pet-wrapper">
+    <h2 class="add-pet-title">Adaugă un Animăluț</h2>
+    
+    <form method="post" enctype="multipart/form-data" style="margin-top: 25px;">
+        {% csrf_token %}
+        {{ form.as_p }}
+        
+        <!-- Butoanele așezate frumos unul sub altul -->
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 20px;">
+            <button type="submit" class="btn-submit">Salvează și Caută Match-uri</button>
+            
+            <!-- Butonul de Skip care îl duce direct în Feed dacă este vânzător -->
+            <a href="{% url 'feed' %}" class="btn-secondary">Sari peste (Vreau doar să adaug un animăluț)</a>
+        </div>
+    </form>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        
+        // --- 1. MENIURI DEPENDENTE (Specie -> Rasă) ---
+        const speciesSelect = document.getElementById('id_species');
+        const breedSelect = document.getElementById('id_breed');
+
+        if (speciesSelect && breedSelect) {
+            const allBreedsHTML = breedSelect.innerHTML;
+
+            function filterBreeds() {
+                if (!speciesSelect.value) {
+                    breedSelect.innerHTML = '<option value="">--- Alege mai întâi specia ---</option>';
+                    return;
+                }
+                const selectedSpeciesText = speciesSelect.options[speciesSelect.selectedIndex].text.toLowerCase();
+                breedSelect.innerHTML = allBreedsHTML;
+                
+                const optgroups = breedSelect.querySelectorAll('optgroup');
+                optgroups.forEach(group => {
+                    if (group.label.toLowerCase() !== selectedSpeciesText) {
+                        group.remove();
+                    }
+                });
+            }
+            speciesSelect.addEventListener('change', filterBreeds);
+            filterBreeds(); // Rulăm la încărcare
+        }
+
+        // --- 2. BULELE 3D PENTRU TRĂSĂTURI (Cu limită de 20) ---
+        const selectTraits = document.getElementById('id_traits');
+        const MAX_TRAITS = 20;
+        
+        if (selectTraits) {
+            // Creăm containerul principal
+            const container = document.createElement('div');
+            container.id = 'traits-container';
+            selectTraits.parentNode.insertBefore(container, selectTraits.nextSibling);
+
+            // Creăm contorul (ex: "0/20 selectate")
+            const counterDisplay = document.createElement('div');
+            counterDisplay.className = 'traits-counter';
+            counterDisplay.textContent = `0 / ${MAX_TRAITS} selectate`;
+            container.parentNode.insertBefore(counterDisplay, container.nextSibling);
+
+            let selectedCount = 0;
+            const allChips = [];
+
+            function updateCounter() {
+                counterDisplay.textContent = `${selectedCount} / ${MAX_TRAITS} selectate`;
+                
+                if (selectedCount >= MAX_TRAITS) {
+                    counterDisplay.classList.add('limit-reached');
+                    // Dezactivăm vizual pe cele neselectate
+                    allChips.forEach(c => {
+                        if (!c.classList.contains('selected')) {
+                            c.classList.add('disabled-chip');
+                        }
+                    });
+                } else {
+                    counterDisplay.classList.remove('limit-reached');
+                    // Reactivăm tot
+                    allChips.forEach(c => c.classList.remove('disabled-chip'));
+                }
+            }
+
+            Array.from(selectTraits.options).forEach(option => {
+                const chip = document.createElement('div');
+                chip.className = 'trait-chip';
+                chip.textContent = option.text;
+
+                if (option.selected) {
+                    chip.classList.add('selected');
+                    selectedCount++;
+                }
+                
+                allChips.push(chip);
+
+                chip.addEventListener('click', function() {
+                    const isCurrentlySelected = this.classList.contains('selected');
+
+                    // Dacă vrea să selecteze, dar am atins limita, nu-l lăsăm
+                    if (!isCurrentlySelected && selectedCount >= MAX_TRAITS) {
+                        // Opțional: O mică animație de eroare (tremurat)
+                        this.style.transform = "translateX(5px)";
+                        setTimeout(() => this.style.transform = "none", 150);
+                        return;
+                    }
+
+                    // Comutăm starea
+                    this.classList.toggle('selected');
+                    option.selected = this.classList.contains('selected');
+                    
+                    // Actualizăm contorul
+                    selectedCount = this.classList.contains('selected') ? selectedCount + 1 : selectedCount - 1;
+                    updateCounter();
+                });
+
+                container.appendChild(chip);
+            });
+            
+            // Inițializare contor la încărcare
+            updateCounter();
+        }
+    });
+</script>
+{% endblock %}

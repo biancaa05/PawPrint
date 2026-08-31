@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PawPal - Autentificare</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+
+    <div class="login-box">
+        <h2 style="text-align: center;">Intră în contul PawPal</h2>
+        
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Autentificare</button>
+        </form>
+
+        <div class="links">
+            <p><a href="{% url 'password_reset' %}">Ți-ai uitat parola?</a></p>
+            <p>Nu ai cont? <a href="{% url 'register' %}">Creează unul aici</a></p>
+        </div>
+    </div>
+
+</body>
+</html>

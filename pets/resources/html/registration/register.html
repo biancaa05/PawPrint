@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PawPal - Înregistrare</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+
+    <div class="login-box">
+        <h2 style="text-align: center;">Creează cont PawPal</h2>
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            <!-- Django generează automat câmpurile sigure pentru creare cont -->
+            {{ form.as_p }}
+            
+            <button type="submit">Înregistrare</button>
+        </form>
+
+        <div class="links">
+            <p>Ai deja cont? <a href="{% url 'login' %}">Loghează-te aici</a></p>
+        </div>
+    </div>
+
+</body>
+</html>

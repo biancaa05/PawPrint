@@ -1,0 +1,133 @@
+/* --- STRUCTURA DE TIP TINDER --- */
+.feed-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh; /* Ocupă aproape tot ecranul pe verticală */
+    padding: 20px;
+}
+
+/* Cardul principal - mare, centrat, fixat ca proporții */
+.tinder-card {
+    background: white;
+    width: 100%;
+    max-width: 400px; /* Lățimea unui ecran de telefon */
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    overflow: hidden; /* Ține totul în interiorul curburii */
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* Zona pozei - ocupă 60% din card */
+.tinder-photo-area {
+    position: relative;
+    height: 450px; /* Foarte înaltă, ca pe Tinder */
+    width: 100%;
+    background-color: #f3f0ff;
+}
+
+/* Galeria (dacă are mai multe poze) */
+.pet-gallery {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    height: 100%;
+    width: 100%;
+    scrollbar-width: none;
+}
+.pet-gallery::-webkit-scrollbar { display: none; }
+
+.pet-gallery img {
+    scroll-snap-align: start;
+    flex: 0 0 100%;
+    height: 100%;
+    width: 100%;
+    object-fit: cover; /* Poza acoperă tot spațiul fără să se turtească */
+}
+
+/* Informațiile de sub poză */
+.tinder-info-area {
+    padding: 20px;
+    background: white;
+}
+
+.tinder-name-age {
+    font-size: 24px;
+    font-weight: 800;
+    color: #1f2937;
+    margin: 0 0 5px 0;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.tinder-breed {
+    font-size: 15px;
+    color: #6b7280;
+    margin: 0 0 15px 0;
+    font-weight: 500;
+}
+
+.tinder-description {
+    font-size: 15px;
+    color: #4b5563;
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+/* Bulele de trăsături */
+.traits-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 20px;
+}
+.trait-badge {
+    background-color: #ede9fe;
+    color: #6d28d9;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Butoanele de acțiune (X și Inimă) */
+.tinder-actions {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 15px 20px 25px 20px;
+    background: white;
+}
+
+.action-btn {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.action-btn:hover {
+    transform: scale(1.1);
+}
+
+.btn-nope {
+    background: white;
+    color: #ef4444;
+    border: 2px solid #fee2e2;
+}
+.btn-love {
+    background: white;
+    color: #10b981;
+    border: 2px solid #d1fae5;
+}

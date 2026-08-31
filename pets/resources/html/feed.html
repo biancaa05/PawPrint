@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/feed.css' %}">
+
+<div class="feed-container">
+    
+    {% if matches %}
+        <!-- AICI E REZOLVAREA: Luăm primul dicționar și îl numim match_data -->
+        {% with match_data=matches.0 %}
+        <div class="tinder-card">
+            
+            <!-- SCORUL DE MATCH -->
+            <div style="position: absolute; top: 15px; left: 15px; background: #10b981; color: white; padding: 5px 12px; border-radius: 20px; font-weight: bold; z-index: 10; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                🔥 {{ match_data.score }}% Match
+            </div>
+
+            <!-- ZONA POZEI -->
+            <div class="tinder-photo-area">
+                <!-- Observă că accesăm pozele prin match_data.pet -->
+                {% if match_data.pet.images.all %}
+                    <div class="pet-gallery">
+                        {% for pic in match_data.pet.images.all %}
+                            <img src="{{ pic.image.url }}" alt="Poză {{ match_data.pet.get_species_display }}">
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div style="height: 100%; display: flex; align-items: center; justify-content: center; font-size: 80px;">
+                        🐾
+                    </div>
+                {% endif %}
+            </div>
+            
+            <!-- ZONA INFORMAȚIILOR -->
+            <div class="tinder-info-area">
+                <h2 class="tinder-name-age">
+                    {{ match_data.pet.get_species_display }} 
+                    <span style="font-weight: 400; font-size: 20px;">
+                        {{ match_data.pet.age_years }} ani
+                    </span>
+                </h2>
+                <p class="tinder-breed">{{ match_data.pet.get_breed_display }} • Stăpân: {{ match_data.pet.owner.user.first_name }}</p>
+                
+                <div class="traits-container">
+                    {% for trait in match_data.pet.traits.all %}
+                        <span class="trait-badge">{{ trait.name }}</span>
+                    {% endfor %}
+                </div>
+
+                <p class="tinder-description">
+                    "{{ match_data.pet.description }}"
+                </p>
+            </div>
+
+            <!-- BUTOANELE DE ACȚIUNE -->
+            <div class="tinder-actions">
+                <button class="action-btn btn-nope" title="Next">❌</button>
+                <button class="action-btn btn-love" title="Match!">💚</button>
+            </div>
+
+        </div>
+        {% endwith %}
+    {% else %}
+        <div style="text-align: center; margin-top: 50px;">
+            <h3 style="color: #6b7280;">Nu mai sunt animăluțe care să se potrivească profilului tău! 😢</h3>
+            <p style="color: #9ca3af; font-size: 14px;">(Dacă ai adăugat un animal, verifică dacă nu cumva are scorul 0%)</p>
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}

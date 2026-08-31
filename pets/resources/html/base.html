@@ -1,0 +1,84 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>PawPal</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <style>
+        /* --- STILURI PENTRU NAVBAR ȘI DROPDOWN --- */
+        .navbar { background-color: #7c3aed; padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; color: white; box-shadow: 0 4px 12px rgba(124, 58, 237, 0.2); position: sticky; top: 0; z-index: 1000; }
+        .navbar a { color: white; text-decoration: none; margin: 0 15px; font-weight: 600; font-size: 15px; transition: opacity 0.3s; }
+        .navbar a:hover { opacity: 0.8; }
+        .nav-brand { font-size: 26px; font-weight: 900; letter-spacing: -0.5px; }
+        .nav-menu { display: flex; align-items: center; }
+        
+        /* Stil pentru Meniul Derulant (Profil/Setări) */
+        .dropdown { position: relative; display: inline-block; }
+        .dropdown-content { display: none; position: absolute; right: 0; background-color: white; min-width: 220px; box-shadow: 0 8px 16px rgba(0,0,0,0.1); border-radius: 12px; overflow: hidden; margin-top: 15px; }
+        .dropdown-content a, .dropdown-content form button { color: #374151; padding: 12px 20px; text-decoration: none; display: block; border: none; background: none; width: 100%; text-align: left; font-size: 15px; font-weight: 600; cursor: pointer; transition: background-color 0.2s; }
+        .dropdown-content a:hover, .dropdown-content form button:hover { background-color: #f3f0ff; color: #7c3aed; }
+        /* Când treci cu mouse-ul peste elementul cu clasa .dropdown, arată conținutul */
+        .dropdown:hover .dropdown-content { display: block; }
+        
+        /* Linia care desparte meniul legal de cel de profil */
+        .dropdown-divider { border-top: 1px solid #e5e7eb; margin: 5px 0; }
+        
+        /* Stil general container */
+        .container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+    </style>
+</head>
+<body style="display: block; height: auto;">
+
+    <!-- BARA DE NAVIGARE -->
+    <nav class="navbar">
+        <a href="{% url 'feed' %}" class="nav-brand">🐾 PawPal</a>
+        
+        <div class="nav-menu">
+            <!-- Secțiunile principale -->
+            <a href="{% url 'feed' %}">🔥 Match</a>
+            <a href="#">🔍 Răsfoire </a>
+            <a href="{% url 'add_pet' %}">➕ Adaugă Animăluț</a>
+            <a href="#">💬 Mesaje</a>
+            
+            <!-- Secțiunea Utilizatorului (Dropdown) -->
+            <div class="dropdown" style="margin-left: 20px;">
+                <!-- Profilul - Textul pe care stai cu mouse-ul -->
+                <a href="#" style="background: rgba(255,255,255,0.2); padding: 8px 15px; border-radius: 20px;">
+                    👤 {{ user.first_name }} ▼
+                </a>
+                
+                <!-- Ce apare când se deschide meniul -->
+                <div class="dropdown-content">
+                    <!-- Secțiunea Personală -->
+                    <a href="{% url 'edit_profile' %}">⚙️ Profilul meu</a>
+                <!-- Adăugăm #favorite ca să facă scroll automat până la ele -->
+                <a href="{% url 'edit_profile' %}#favorite">❤️ Animăluțe Favorite</a>
+                    
+                    <div class="dropdown-divider"></div>
+                    
+                    <!-- Secțiunea Info / Legal -->
+                    <a href="#">📖 Ghid Utilizare</a>
+                    <a href="#">🛡️ Setări & Privacy</a>
+                    <a href="#">ℹ️ Despre noi / Cookies</a>
+                    
+                    <div class="dropdown-divider"></div>
+                    
+                    <!-- Butonul de Logout (Folosește formular pentru securitate Django) -->
+                    <form action="{% url 'logout' %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit" style="color: #e11d48;">🚪 Ieși din cont</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Aici se va încărca pagina activă (Feed-ul, Răsfoirea, Setările etc.) -->
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+</body>
+</html>
