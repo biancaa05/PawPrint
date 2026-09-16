@@ -1,6 +1,6 @@
 <div align="center">
   
-  # 🐾 PawPal
+  #    PawPal
   
   **Găsește-ți prietenul perfect dintr-un singur swipe!**
   
